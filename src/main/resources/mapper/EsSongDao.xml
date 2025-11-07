@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.edu.seig.vibemusic.mapper.EsSongDao">
+
+    <select id="getAllEsSongList" resultType="cn.edu.seig.vibemusic.model.entity.EsSong">
+        SELECT
+        s.id as songId,
+        s.artist_id as artistId,
+        a.name as artistName,
+        s.name as songName,
+        s.album,
+        s.lyric,
+        s.duration,
+        s.style,
+        s.cover_url as coverUrl,
+        s.audio_url as audioUrl,
+        s.release_time as releaseTime
+        FROM tb_song s
+        LEFT JOIN tb_artist a ON s.artist_id = a.id
+        <where>
+            <if test="id != null">
+                AND s.id = #{id}
+            </if>
+        </where>
+    </select>
+
+    <select id="getEsSongsByArtistId" resultType="cn.edu.seig.vibemusic.model.entity.EsSong">
+        SELECT
+            s.id as songId,
+            s.artist_id as artistId,
+            a.name as artistName,
+            s.name as songName,
+            s.album,
+            s.lyric,
+            s.duration,
+            s.style,
+            s.cover_url as coverUrl,
+            s.audio_url as audioUrl,
+            s.release_time as releaseTime
+        FROM tb_song s
+                 LEFT JOIN tb_artist a ON s.artist_id = a.id
+        WHERE s.artist_id = #{artistId}
+    </select>
+
+</mapper>
